@@ -64,7 +64,7 @@ class TaskControllerTest {
     private static final UUID TASK_UUID = UUID.fromString("11111111-1111-1111-1111-111111111111");
     private static final UUID GROUP_UUID = UUID.fromString("22222222-2222-2222-2222-222222222222");
     private static final UUID USER_UUID = UUID.fromString("33333333-3333-3333-3333-333333333333");
-    private static final LocalDateTime DEADLINE = LocalDateTime.of(2026, 7, 1, 9, 30, 15);
+    private static final LocalDateTime DEADLINE = LocalDateTime.now().plusDays(30).withNano(0);
 
     @Autowired
     private MockMvc mockMvc;
@@ -99,7 +99,7 @@ class TaskControllerTest {
                 .andExpect(jsonPath("$.uuid").value(TASK_UUID.toString()))
                 .andExpect(jsonPath("$.title").value("Prepare backend tests"))
                 .andExpect(jsonPath("$.description").value("Cover REST controller scenarios"))
-                .andExpect(jsonPath("$.deadline").value("2026-07-01T09:30:15"))
+                .andExpect(jsonPath("$.deadline").value(DEADLINE.toString()))
                 .andExpect(jsonPath("$.category").value("Testing"))
                 .andExpect(jsonPath("$.group.uuid").value(GROUP_UUID.toString()))
                 .andExpect(jsonPath("$.group.name").value("Backend Team"))

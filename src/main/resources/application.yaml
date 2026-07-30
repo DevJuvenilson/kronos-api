@@ -28,3 +28,6 @@ api:
       secret: ${API_SECURITY_TOKEN_SECRET}
       issuer: ${API_SECURITY_TOKEN_ISSUER:kronos-api}
       expiration-hours: ${API_SECURITY_TOKEN_EXPIRATION_HOURS:2}
+    password-reset:
+      expiration-minutes: ${API_SECURITY_PASSWORD_RESET_EXPIRATION_MINUTES:10}
+      max-attempts: ${API_SECURITY_PASSWORD_RESET_MAX_ATTEMPTS:5}

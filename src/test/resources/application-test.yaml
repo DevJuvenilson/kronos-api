@@ -13,3 +13,11 @@ spring:
     hibernate:
       ddl-auto: create-drop
     show-sql: false
+
+api:
+  security:
+    token:
+      secret: kronos-test-secret-at-least-32-bytes
+    password-reset:
+      expiration-minutes: 10
+      max-attempts: 5

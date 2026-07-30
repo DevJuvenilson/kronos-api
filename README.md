@@ -99,6 +99,8 @@ Use `POST /api/auth/login` to obtain a token, select **Authorize** in Swagger UI
 | --- | --- | --- | --- |
 | `POST` | `/api/auth/register` | Create a global user account | Public |
 | `POST` | `/api/auth/login` | Authenticate by email or username and issue a JWT | Public |
+| `POST` | `/api/auth/password-reset/request` | Generate a temporary reset code and write it through the configured email service | Public |
+| `POST` | `/api/auth/password-reset/confirm` | Confirm a temporary reset code and replace the account password | Public |
 | `PATCH` | `/api/users/me` | Update the authenticated profile | Authenticated |
 | `PATCH` | `/api/users/me/password` | Change the authenticated user's password | Authenticated |
 | `POST` | `/api/groups` | Create a group and become its owner | Authenticated |
@@ -113,6 +115,8 @@ Use `POST /api/auth/login` to obtain a token, select **Authorize** in Swagger UI
 | `GET` | `/api/tasks/group/{groupUuid}` | List tasks ordered by nearest deadline | Group member |
 | `PUT` | `/api/tasks/{taskUuid}` | Replace mutable task fields | Owner or admin |
 | `DELETE` | `/api/tasks/{taskUuid}` | Delete a task | Owner or admin |
+
+Password reset currently uses `ConsoleEmailService`, so reset codes are written to the application logs with their expiration window and remaining attempt count. Replace that service with an SMTP or transactional email provider before production.
 
 ## 🚀 Running locally
 
@@ -153,6 +157,8 @@ openssl rand -base64 32
 | `API_SECURITY_TOKEN_SECRET` | HMAC key used to sign and verify JWTs | Required |
 | `API_SECURITY_TOKEN_ISSUER` | Expected JWT issuer | `kronos-api` |
 | `API_SECURITY_TOKEN_EXPIRATION_HOURS` | Token lifetime in hours | `2` |
+| `API_SECURITY_PASSWORD_RESET_EXPIRATION_MINUTES` | Password reset code lifetime in minutes | `10` |
+| `API_SECURITY_PASSWORD_RESET_MAX_ATTEMPTS` | Maximum attempts before a reset code is consumed | `5` |
 
 > [!CAUTION]
 > Never commit `.env`, real credentials, or production signing keys. The repository's `.gitignore` already excludes `.env` files except for `.env.example`.

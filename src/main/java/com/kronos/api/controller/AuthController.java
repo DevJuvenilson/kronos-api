@@ -1,6 +1,7 @@
 package com.kronos.api.controller;
 
-import com.kronos.api.dto.request.ForgotPasswordRequestDTO;
+import com.kronos.api.dto.request.PasswordResetConfirmRequestDTO;
+import com.kronos.api.dto.request.PasswordResetRequestDTO;
 import com.kronos.api.dto.request.UserLoginRequestDTO;
 import com.kronos.api.dto.request.UserRegisterRequestDTO;
 import com.kronos.api.dto.response.LoginResponseDTO;
@@ -10,7 +11,6 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -35,9 +35,15 @@ public class AuthController {
         return ResponseEntity.ok(response);
     }
 
-    @PatchMapping("/forgot-password")
-    public ResponseEntity<Void> resetForgottenPassword(@RequestBody @Valid ForgotPasswordRequestDTO request) {
-        authService.resetForgottenPassword(request);
+    @PostMapping("/password-reset/request")
+    public ResponseEntity<Void> requestPasswordReset(@RequestBody @Valid PasswordResetRequestDTO request) {
+        authService.requestPasswordReset(request);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/password-reset/confirm")
+    public ResponseEntity<Void> confirmPasswordReset(@RequestBody @Valid PasswordResetConfirmRequestDTO request) {
+        authService.confirmPasswordReset(request);
         return ResponseEntity.noContent().build();
     }
 }

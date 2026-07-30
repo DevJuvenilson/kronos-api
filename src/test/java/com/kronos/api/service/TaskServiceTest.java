@@ -49,7 +49,7 @@ class TaskServiceTest {
     private static final UUID TASK_UUID = UUID.fromString("11111111-1111-1111-1111-111111111111");
 
     private static final String AUTHENTICATED_EMAIL = "owner@example.com";
-    private static final LocalDateTime DEADLINE = LocalDateTime.of(2026, 7, 1, 9, 30);
+    private static final LocalDateTime DEADLINE = LocalDateTime.now().plusDays(30).withNano(0);
 
     @Mock
     private TaskRepository taskRepository;

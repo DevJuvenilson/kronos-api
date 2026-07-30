@@ -103,6 +103,19 @@ public class GlobalExceptionHandler {
     /**
      * Captura qualquer outro erro genérico e inesperado do sistema (Fallback)
      */
+    @ExceptionHandler(PasswordResetException.class)
+    public ResponseEntity<CustomErrorResponse> handlePasswordReset(PasswordResetException ex, HttpServletRequest request) {
+        HttpStatusCode status = HttpStatusCode.valueOf(400);
+        CustomErrorResponse error = new CustomErrorResponse(
+                LocalDateTime.now(),
+                status.value(),
+                "Password Reset Error",
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+        return ResponseEntity.status(status).body(error);
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<CustomErrorResponse> handleGenericException(Exception ex, HttpServletRequest request) {
         HttpStatusCode status = HttpStatusCode.valueOf(500);
