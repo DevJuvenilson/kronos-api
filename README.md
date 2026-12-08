@@ -27,6 +27,7 @@
 - **Versioned persistence** — PostgreSQL schema changes are managed by Flyway while Hibernate validates the resulting schema at startup.
 - **Live API documentation** — SpringDoc generates an OpenAPI 3 contract and an interactive Swagger UI with JWT authorization support.
 - **Automated verification** — JUnit 5, Mockito, AssertJ, MockMvc, `@WebMvcTest`, and `ArgumentCaptor` cover business rules and HTTP behavior.
+- **Continuous integration** — GitHub Actions builds the project, runs the full test suite on JDK 25, and verifies the Docker image on every pull request and every push to `main`.
 - **Container-first delivery** — a multi-stage Alpine build produces a minimal JRE image; Compose adds database health checks, persistent storage, and runtime hardening.
 
 ## 🧭 Architecture and design decisions
@@ -237,6 +238,8 @@ For the full Maven verification lifecycle:
 ```bash
 ./mvnw clean verify
 ```
+
+The same `./mvnw verify` command runs in the [CI workflow](.github/workflows/ci.yml) on every pull request, so a failing test is reported on the pull request before the change reaches `main`.
 
 The suite is organized by responsibility:
 
